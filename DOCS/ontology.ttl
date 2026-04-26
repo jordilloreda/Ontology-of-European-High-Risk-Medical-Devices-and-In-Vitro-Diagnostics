@@ -1,0 +1,2018 @@
+@prefix : <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#> .
+
+<http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#> rdf:type owl:Ontology ;
+                                                                                               rdfs:comment "Ontology of European High-Risk Medical Devices and In Vitro Diagnostics" ;
+                                                                                               owl:versionInfo "\"Author: Jordi Lloreda Tirvió\"" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2000/01/rdf-schema#sameAs
+rdfs:sameAs rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/mod#createdWith
+<https://w3id.org/mod#createdWith> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2002/07/owl#Thing
+owl:Thing rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasActionType
+:hasActionType rdf:type owl:ObjectProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :IncidentCorrectiveAction ;
+               rdfs:range :ActionType ;
+               rdfs:comment "Links a corrective action to its action type" ;
+               rdfs:label "has action type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasAffectedDeviceType
+:hasAffectedDeviceType rdf:type owl:ObjectProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain :Risk ;
+                       rdfs:range :DeviceType ;
+                       rdfs:comment "Links a risk to the type of device affected" ;
+                       rdfs:label "has affected device type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasCompetentAutority
+:hasCompetentAutority rdf:type owl:ObjectProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain :Manufacturer ;
+                      rdfs:range :CompetentAutority ;
+                      rdfs:comment "Links a manufacturer to its competent authority" ;
+                      rdfs:label "has competent autority" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasCountry
+:hasCountry rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :Manufacturer ;
+            rdfs:range :Country ;
+            rdfs:comment "Links an entity to a country" ;
+            rdfs:label "has country" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasCountryAffected
+:hasCountryAffected rdf:type owl:ObjectProperty ;
+                    rdfs:domain :IncidentCorrectiveAction ;
+                    rdfs:range :Country ;
+                    rdfs:comment "Links a corrective action to the countries affected" ;
+                    rdfs:label "has country affected" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasCountryReported
+:hasCountryReported rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain :Incident ;
+                    rdfs:range :Country ;
+                    rdfs:comment "Links an incident to the country where it was reported" ;
+                    rdfs:label "has country reported" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasDevice
+:hasDevice rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :Incident ;
+           rdfs:range :MedicalDevice ;
+           rdfs:comment "Links an incident to the involved medical device" ;
+           rdfs:label "has device" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasDeviceType
+:hasDeviceType rdf:type owl:ObjectProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :MedicalDevice ;
+               rdfs:range :DeviceType ;
+               rdfs:comment "Links a device to its device type classification" ;
+               rdfs:label "has device type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasHealtEffect
+:hasHealtEffect rdf:type owl:ObjectProperty ;
+                rdfs:domain :Incident ;
+                rdfs:range :HealthEffect ;
+                rdfs:comment "Links an incident to the resulting health effect" ;
+                rdfs:label "has healt effect" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasIncident
+:hasIncident rdf:type owl:ObjectProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :IncidentCorrectiveAction ;
+             rdfs:range :Incident ;
+             rdfs:comment "Links a corrective action to the related incident" ;
+             rdfs:label "has incident" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasIncidentType
+:hasIncidentType rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Incident ;
+                 rdfs:range :IncidentType ;
+                 rdfs:comment "Links an incident to its incident type classification" ;
+                 rdfs:label "has incident type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasIrmdfCode
+:hasIrmdfCode rdf:type owl:ObjectProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :Risk ;
+              rdfs:range :MedicalDeviceProblem ;
+              rdfs:comment "Links a risk to its IMDRF problem code" ;
+              rdfs:label "has irmdf code" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasManufacturer
+:hasManufacturer rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :MedicalDevice ;
+                 rdfs:range :Manufacturer ;
+                 rdfs:comment "Links a device to its manufacturer" ;
+                 rdfs:label "has manufacturer" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasRegulatoryFramework
+:hasRegulatoryFramework rdf:type owl:ObjectProperty ,
+                                 owl:FunctionalProperty ;
+                        rdfs:domain :MedicalDevice ;
+                        rdfs:range :RegulatoryFramework ;
+                        rdfs:comment "Links a device to the regulatory framework it follows" ;
+                        rdfs:label "has regulatory framework" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasReportingEntity
+:hasReportingEntity rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain :Incident ;
+                    rdfs:range :Manufacturer ;
+                    rdfs:comment "Links an incident to the reporting entity" ;
+                    rdfs:label "has reporting entity" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasRisk
+:hasRisk rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Incident ;
+         rdfs:range :Risk ;
+         rdfs:comment "Links an incident to the associated risk" ;
+         rdfs:label "has risk" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasRiskCategory
+:hasRiskCategory rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Risk ;
+                 rdfs:range :MedicalRiskCategory ;
+                 rdfs:comment "Links a risk to its risk category" ;
+                 rdfs:label "has risk category" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasRiskClass
+:hasRiskClass rdf:type owl:ObjectProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :MedicalDevice ;
+              rdfs:range :MedicalRiskClass ;
+              rdfs:comment "Links a device to its risk class" ;
+              rdfs:label "has risk class" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasRiskSeverity
+:hasRiskSeverity rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Risk ;
+                 rdfs:range :RiskSeverity ;
+                 rdfs:comment "Links a risk to its severity level" ;
+                 rdfs:label "has risk severity" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#hasRiskType
+:hasRiskType rdf:type owl:ObjectProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :Risk ;
+             rdfs:range :MedicalRiskType ;
+             rdfs:comment "Links a risk to its risk type" ;
+             rdfs:label "has risk type" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#actionDate
+:actionDate rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :IncidentCorrectiveAction ;
+            rdfs:range xsd:date ;
+            rdfs:comment "Date when the corrective action was initiated" ;
+            rdfs:label "action date" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#authorizationNumber
+:authorizationNumber rdf:type owl:DatatypeProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:domain :Manufacturer ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Manufacturer’s authorization number issued by the competent authority" ;
+                     rdfs:label "authorization number" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#closureDate
+:closureDate rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :IncidentCorrectiveAction ;
+             rdfs:range xsd:date ;
+             rdfs:comment "Date when the corrective action was officially closed" ;
+             rdfs:label "closure date" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#contactEmail
+:contactEmail rdf:type owl:DatatypeProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :Manufacturer ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Official contact email of the manufacturer" ;
+              rdfs:label "contact email" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#correctiveActionTaken
+:correctiveActionTaken rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain :Incident ;
+                       rdfs:range xsd:boolean ;
+                       rdfs:comment "Indicates whether a corrective action was taken (true/false)" ;
+                       rdfs:label "corrective action taken" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#description
+:description rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :IncidentCorrectiveAction ;
+             rdfs:range xsd:string ;
+             rdfs:comment "General description of the entity" ;
+             rdfs:label "description" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#detectionDate
+:detectionDate rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :Incident ;
+               rdfs:range xsd:date ;
+               rdfs:comment "Date when the issue or incident was detected" ;
+               rdfs:label "detection date" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#deviceId
+:deviceId rdf:type owl:DatatypeProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain :MedicalDevice ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Unique identifier of the medical device" ;
+          rdfs:label "device id" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#deviceName
+:deviceName rdf:type owl:DatatypeProperty ;
+            rdfs:domain :MedicalDevice ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Official name of the medical device" ;
+            rdfs:label "device name" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#devicesAffected
+:devicesAffected rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :IncidentCorrectiveAction ;
+                 rdfs:range xsd:positiveInteger ;
+                 rdfs:comment "Number of devices affected by the corrective action" ;
+                 rdfs:label "devices affected" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#eudamedFsca
+:eudamedFsca rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :IncidentCorrectiveAction ;
+             rdfs:range xsd:string ;
+             rdfs:comment "EUDAMED reference for the Field Safety Corrective Action" ;
+             rdfs:label "eudamed fsca" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#eudamedSrn
+:eudamedSrn rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :Manufacturer ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Single Registration Number assigned in EUDAMED" ;
+            rdfs:label "eudamed srn" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#eudametIncidentRef
+:eudametIncidentRef rdf:type owl:DatatypeProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain :Incident ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "EUDAMED reference for the incident" ;
+                    rdfs:label "eudamet incident ref" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#eventDate
+:eventDate rdf:type owl:DatatypeProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :Incident ;
+           rdfs:range xsd:date ;
+           rdfs:comment "Date when the incident occurred" ;
+           rdfs:label "event date" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#fscaId
+:fscaId rdf:type owl:DatatypeProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain :IncidentCorrectiveAction ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Identifier of the Field Safety Corrective Action" ;
+        rdfs:label "fsca id" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#incidentDescription
+:incidentDescription rdf:type owl:DatatypeProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:domain :Incident ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Description of the incident" ;
+                     rdfs:label "incident description" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#incidentId
+:incidentId rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Unique identifier of the incident" ;
+            rdfs:label "incident id" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#intendedPurpose
+:intendedPurpose rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :MedicalDevice ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Intended medical purpose of the device" ;
+                 rdfs:label "intended purpose" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#isActive
+:isActive rdf:type owl:DatatypeProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain :MedicalDevice ;
+          rdfs:range xsd:boolean ;
+          rdfs:comment "Indicates whether the device is an active device" ;
+          rdfs:label "is active" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#isImplantable
+:isImplantable rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :MedicalDevice ;
+               rdfs:range xsd:boolean ;
+               rdfs:comment "Indicates whether the device is implantable" ;
+               rdfs:label "is implantable" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#isIvd
+:isIvd rdf:type owl:DatatypeProperty ,
+                owl:FunctionalProperty ;
+       rdfs:domain :MedicalDevice ;
+       rdfs:range xsd:boolean ;
+       rdfs:comment "Indicates whether the device is an in vitro diagnostic device" ;
+       rdfs:label "is ivd" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#isReusable
+:isReusable rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :MedicalDevice ;
+            rdfs:range xsd:boolean ;
+            rdfs:comment "Indicates whether the device is reusable" ;
+            rdfs:label "is reusable" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#manufacturerId
+:manufacturerId rdf:type owl:DatatypeProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Manufacturer ;
+                rdfs:range xsd:string ;
+                rdfs:comment "Unique identifier of the manufacturer" ;
+                rdfs:label "manufacturer id" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#manufacturerName
+:manufacturerName rdf:type owl:DatatypeProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain :Manufacturer ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Official name of the manufacturer" ;
+                  rdfs:label "manufacturer name" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#patientAge
+:patientAge rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range xsd:positiveInteger ;
+            rdfs:comment "Age of the patient involved in the incident" ;
+            rdfs:label "patient age" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#patientSex
+:patientSex rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range [ rdf:type rdfs:Datatype ;
+                         owl:oneOf [ rdf:type rdf:List ;
+                                     rdf:first "Female" ;
+                                     rdf:rest [ rdf:type rdf:List ;
+                                                rdf:first "Male" ;
+                                                rdf:rest rdf:nil
+                                              ]
+                                   ]
+                       ] ;
+            rdfs:comment "Sex of the patient involved in the incident" ;
+            rdfs:label "patient sex" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#reportDate
+:reportDate rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range xsd:date ;
+            rdfs:comment "Date when the incident was reported" ;
+            rdfs:label "report date" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#riskDescription
+:riskDescription rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Risk ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Description of the identified risk" ;
+                 rdfs:label "risk description" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#riskId
+:riskId rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Risk ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Unique identifier of the risk" ;
+        rdfs:label "risk id" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#riskName
+:riskName rdf:type owl:DatatypeProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain :Risk ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Official name of the risk" ;
+          rdfs:label "risk name" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#riskProbability
+:riskProbability rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Risk ;
+                 rdfs:range [ rdf:type rdfs:Datatype ;
+                              owl:oneOf [ rdf:type rdf:List ;
+                                          rdf:first "High" ;
+                                          rdf:rest [ rdf:type rdf:List ;
+                                                     rdf:first "Low" ;
+                                                     rdf:rest [ rdf:type rdf:List ;
+                                                                rdf:first "Medium" ;
+                                                                rdf:rest rdf:nil
+                                                              ]
+                                                   ]
+                                        ]
+                            ] ;
+                 rdfs:comment "Estimated probability of occurrence of the risk" ;
+                 rdfs:label "risk probability" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#scope
+:scope rdf:type owl:DatatypeProperty ,
+                owl:FunctionalProperty ;
+       rdfs:domain :IncidentCorrectiveAction ;
+       rdfs:range xsd:string ;
+       rdfs:comment "Scope of the corrective action" ;
+       rdfs:label "scope" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#status
+:status rdf:type owl:DatatypeProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain :IncidentCorrectiveAction ;
+        rdfs:range [ rdf:type rdfs:Datatype ;
+                     owl:oneOf [ rdf:type rdf:List ;
+                                 rdf:first "Closed" ;
+                                 rdf:rest [ rdf:type rdf:List ;
+                                            rdf:first "Open" ;
+                                            rdf:rest rdf:nil
+                                          ]
+                               ]
+                   ] ;
+        rdfs:comment "Current status of the corrective action" ;
+        rdfs:label "status" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#udiDi
+:udiDi rdf:type owl:DatatypeProperty ,
+                owl:FunctionalProperty ;
+       rdfs:domain :MedicalDevice ;
+       rdfs:range xsd:string ;
+       rdfs:comment "Device Identifier (DI) of the UDI system" ;
+       rdfs:label "udi di" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#ActionType
+:ActionType rdf:type owl:Class ;
+            rdfs:subClassOf :IncidentCorrectiveAction ;
+            rdfs:comment "Classification of types of corrective actions" ;
+            rdfs:label "Action Type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#CompetentAutority
+:CompetentAutority rdf:type owl:Class ;
+                   rdfs:subClassOf :Regulatory ;
+                   rdfs:comment "Regulatory authority responsible for oversight" ;
+                   rdfs:label "Competent Autority" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Country
+:Country rdf:type owl:Class ;
+         rdfs:comment "Country entity used for reporting and regulatory purposes" ;
+         rdfs:label "Country" ;
+         rdfs:sameAs "http://publications.europa.eu/resource/authority/country" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#DeviceType
+:DeviceType rdf:type owl:Class ;
+            rdfs:subClassOf :MedicalDevice ;
+            rdfs:comment "Classification of device types" ;
+            rdfs:label "Medical Device Type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Diagnostic_Error
+:Diagnostic_Error rdf:type owl:Class ;
+                  rdfs:subClassOf :HealthEffect ,
+                                  :MedicalRiskCategory ;
+                  rdfs:comment "Diagnostic Error" ;
+                  rdfs:label "Diagnostic Error" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#HealthEffect
+:HealthEffect rdf:type owl:Class ;
+              rdfs:subClassOf :Incident ;
+              rdfs:comment "Classification of health effects resulting from an incident" ;
+              rdfs:label "Healt Effect" ;
+              rdfs:sameAs "https://www.imdrf.org/working-groups/adverse-event-terminology/annex-f-health-effects-health-impact" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Incident
+:Incident rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :patientAge ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange owl:Thing
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :patientSex ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange owl:Thing
+                          ] ;
+          rdfs:comment "Event involving a medical device that caused or could cause harm" ;
+          rdfs:label "Incident" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#IncidentCorrectiveAction
+:IncidentCorrectiveAction rdf:type owl:Class ;
+                          rdfs:subClassOf :Incident ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty :hasCountryAffected ;
+                                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                            owl:onClass :Country
+                                          ] ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty :closureDate ;
+                                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                            owl:onDataRange owl:Thing
+                                          ] ;
+                          rdfs:comment "Corrective Action" ;
+                          rdfs:label "Corrective Action" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#IncidentType
+:IncidentType rdf:type owl:Class ;
+              rdfs:subClassOf :Incident ;
+              rdfs:comment "Classification of types of incidents" ;
+              rdfs:label "Incident Type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Manufacturer
+:Manufacturer rdf:type owl:Class ;
+              rdfs:subClassOf :MedicalDevice ;
+              rdfs:comment "Organization responsible for manufacturing the device" ;
+              rdfs:label "Manufacturer" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MedicalDevice
+:MedicalDevice rdf:type owl:Class ;
+               rdfs:comment "Any instrument, apparatus, or software intended for medical use" ;
+               rdfs:label "Medical Device" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MedicalDeviceProblem
+:MedicalDeviceProblem rdf:type owl:Class ;
+                      rdfs:subClassOf :Risk ;
+                      rdfs:comment "IMDRF-coded problem related to a medical device" ;
+                      rdfs:label "IMDRF code" ;
+                      rdfs:sameAs "https://www.imdrf.org/working-groups/adverse-event-terminology/annex-medical-device-problem" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MedicalRiskCategory
+:MedicalRiskCategory rdf:type owl:Class ;
+                     rdfs:subClassOf :Risk ;
+                     rdfs:comment "Category of risk according to IMDRF" ;
+                     rdfs:label "Medical Risk Category" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MedicalRiskClass
+:MedicalRiskClass rdf:type owl:Class ;
+                  rdfs:subClassOf :Risk ;
+                  rdfs:comment "Risk class of the device according to MDR/IVDR" ;
+                  rdfs:label "Medical Risk Class" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MedicalRiskType
+:MedicalRiskType rdf:type owl:Class ;
+                 rdfs:subClassOf :Risk ;
+                 rdfs:comment "Type of risk according to IMDRF" ;
+                 rdfs:label "Medical Risk Type" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_0021dc67_59c3_410f_9a2f_6d9ab4a5bdb4
+:OWLClass_0021dc67_59c3_410f_9a2f_6d9ab4a5bdb4 rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "Serious patient injury" ;
+                                               rdfs:label "Serious patient injury"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_00c06bcc_0c14_4940_a760_1348bf6f3c67
+:OWLClass_00c06bcc_0c14_4940_a760_1348bf6f3c67 rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "ImplantableActiveDevice" ;
+                                               rdfs:label "ImplantableActiveDevice"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_0bf82f30_cd9f_4761_b7da_8275a82f299f
+:OWLClass_0bf82f30_cd9f_4761_b7da_8275a82f299f rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_d027e45b_83e8_4b59_ab36_2883be8d4c0e ;
+                                               rdfs:comment "'Unauthorised access'" ;
+                                               rdfs:label "Unauthorised access"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_15f22313_96fd_414d_9ad8_573d7ee052cf
+:OWLClass_15f22313_96fd_414d_9ad8_573d7ee052cf rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalDeviceProblem ;
+                                               rdfs:comment "C - Cause Investigation - Investigation" ;
+                                               rdfs:label "C - Cause Investigation - Investigation" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_3542f9f5_fbd6_46e8_a258_5cf29a2217f3
+:OWLClass_3542f9f5_fbd6_46e8_a258_5cf29a2217f3 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskCategory ;
+                                               rdfs:comment "'Patient Harm'" ;
+                                               rdfs:label "Patient Harm"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_4e03a2e7_0dbf_43a8_b444_a0756ef73632
+:OWLClass_4e03a2e7_0dbf_43a8_b444_a0756ef73632 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "InjuryRisk" ;
+                                               rdfs:label "InjuryRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_4f2c72bc_e3e3_49a0_87f2_1ed50d957328
+:OWLClass_4f2c72bc_e3e3_49a0_87f2_1ed50d957328 rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "Device malfunction" ;
+                                               rdfs:label "Device malfunction"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_538f476f_6b76_49b3_8caf_8680d1be4897
+:OWLClass_538f476f_6b76_49b3_8caf_8680d1be4897 rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "Surgical intervention" ;
+                                               rdfs:label "Surgical intervention"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_54b95ff0_323b_473f_b730_50b67ab2f9fa
+:OWLClass_54b95ff0_323b_473f_b730_50b67ab2f9fa rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskCategory ;
+                                               rdfs:comment "'Device Failure'" ;
+                                               rdfs:label "Device Failure"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_56969ebb_3e4a_476d_8185_04c0ff7e90ec
+:OWLClass_56969ebb_3e4a_476d_8185_04c0ff7e90ec rdf:type owl:Class ;
+                                               rdfs:subClassOf :Diagnostic_Error ;
+                                               rdfs:comment "'False positive TSH results'" ;
+                                               rdfs:label "False positive TSH results"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077
+:OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "Patient harm" ;
+                                               rdfs:label "Patient harm"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_67132611_9827_4704_82c4_bc713fe97657
+:OWLClass_67132611_9827_4704_82c4_bc713fe97657 rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "'Inappropriate shock delivery'" ;
+                                               rdfs:label "Inappropriate shock delivery"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_6a8484df_bd2e_4532_a2c5_64f6ec6eaba1
+:OWLClass_6a8484df_bd2e_4532_a2c5_64f6ec6eaba1 rdf:type owl:Class ;
+                                               rdfs:subClassOf :Country ;
+                                               rdfs:comment "Asia" ;
+                                               rdfs:label "Asia"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_6f269949_566b_40b8_9477_5f3793057055
+:OWLClass_6f269949_566b_40b8_9477_5f3793057055 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_4f2c72bc_e3e3_49a0_87f2_1ed50d957328 ;
+                                               rdfs:comment "'Complete system failure'" ;
+                                               rdfs:label "Complete system failure"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_6f46cb53_32c5_4e66_812f_a5c71281438d
+:OWLClass_6f46cb53_32c5_4e66_812f_a5c71281438d rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_4f2c72bc_e3e3_49a0_87f2_1ed50d957328 ;
+                                               rdfs:comment "'Incorrect FiO2 delivery'" ;
+                                               rdfs:label "Incorrect FiO2 delivery"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_713e239a_9921_4ae7_bcbd_5e8185edc603
+:OWLClass_713e239a_9921_4ae7_bcbd_5e8185edc603 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "ContaminationRisk" ;
+                                               rdfs:label "ContaminationRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_770257db_8f04_46b2_986b_64ff016b037c
+:OWLClass_770257db_8f04_46b2_986b_64ff016b037c rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_4f2c72bc_e3e3_49a0_87f2_1ed50d957328 ;
+                                               rdfs:comment "'Stent fracture'" ;
+                                               rdfs:label "Stent fracture"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_82d1094b_3548_4847_8a38_ce84a53dbaaf
+:OWLClass_82d1094b_3548_4847_8a38_ce84a53dbaaf rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "MalfunctionRisk" ;
+                                               rdfs:label "MalfunctionRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_83b2c039_89b0_4151_b210_3a0ee867c54d
+:OWLClass_83b2c039_89b0_4151_b210_3a0ee867c54d rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "DiagnosticRisk" ;
+                                               rdfs:label "DiagnosticRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_8585f255_1edb_4788_938e_757e776c65f6
+:OWLClass_8585f255_1edb_4788_938e_757e776c65f6 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "RadiationRisk" ;
+                                               rdfs:label "RadiationRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_88dd5d18_4e9d_4b18_bd75_d7c026e8fc44
+:OWLClass_88dd5d18_4e9d_4b18_bd75_d7c026e8fc44 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "CybersecurityRisk" ;
+                                               rdfs:label "CybersecurityRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_89d38d74_056e_40d1_bf31_d7dfad39a7cc
+:OWLClass_89d38d74_056e_40d1_bf31_d7dfad39a7cc rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskCategory ;
+                                               rdfs:comment "'Device Performance'" ;
+                                               rdfs:label "Device Performance"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_8ebc48b4_3f76_4ae9_94fe_59b99d3aa3c6
+:OWLClass_8ebc48b4_3f76_4ae9_94fe_59b99d3aa3c6 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalDeviceProblem ;
+                                               rdfs:comment "B - Cause Investigation - Type of Investigation" ;
+                                               rdfs:label "B - Cause Investigation - Type of Investigation" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_8fbc8dc5_6db4_47d8_ade2_69644b952f12
+:OWLClass_8fbc8dc5_6db4_47d8_ade2_69644b952f12 rdf:type owl:Class ;
+                                               rdfs:subClassOf :Country ;
+                                               rdfs:comment "Africa" ;
+                                               rdfs:label "Africa"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d
+:OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalDeviceProblem ;
+                                               rdfs:comment "A - Medical Device Problem" ;
+                                               rdfs:label "A - Medical Device Problem"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_90e946e4_b77f_4d99_b7f9_6dba2133a7aa
+:OWLClass_90e946e4_b77f_4d99_b7f9_6dba2133a7aa rdf:type owl:Class ;
+                                               rdfs:subClassOf :Country ;
+                                               rdfs:comment "Oceania" ;
+                                               rdfs:label "Oceania"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_93325795_1cfa_4011_85ab_690f68907f94
+:OWLClass_93325795_1cfa_4011_85ab_690f68907f94 rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "Near-miss" ;
+                                               rdfs:label "Near-miss"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_99123cfa_51a7_43e1_b544_a499f6c5525b
+:OWLClass_99123cfa_51a7_43e1_b544_a499f6c5525b rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_93325795_1cfa_4011_85ab_690f68907f94 ;
+                                               rdfs:comment "'Device not activated post-surgery'" ;
+                                               rdfs:label "Device not activated post-surgery"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_9f4d5368_f89a_4ba2_88bb_71a1dda3b505
+:OWLClass_9f4d5368_f89a_4ba2_88bb_71a1dda3b505 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "MaterialRisk" ;
+                                               rdfs:label "MaterialRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_a1c73c92_73b3_41a4_ba56_a0f44a65a2d7
+:OWLClass_a1c73c92_73b3_41a4_ba56_a0f44a65a2d7 rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "ActiveImplant" ;
+                                               rdfs:label "ActiveImplant"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_a30681e4_66aa_4000_9c82_7b76c4214a32
+:OWLClass_a30681e4_66aa_4000_9c82_7b76c4214a32 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 ;
+                                               rdfs:comment "'Adverse tissue reaction'" ;
+                                               rdfs:label "Adverse tissue reaction"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_a350ab8a_9ac3_43b0_a4cb_03e5a1db12db
+:OWLClass_a350ab8a_9ac3_43b0_a4cb_03e5a1db12db rdf:type owl:Class ;
+                                               rdfs:subClassOf :Diagnostic_Error ;
+                                               rdfs:comment "'False negative SARS-CoV-2'" ;
+                                               rdfs:label "False negative SARS-CoV-2"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664
+:OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 rdf:type owl:Class ;
+                                               rdfs:subClassOf :Country ;
+                                               rdfs:comment "Europe" ;
+                                               rdfs:label "Europe"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_a8f3a1b4_5d9e_44a9_bafc_9797efa375cb
+:OWLClass_a8f3a1b4_5d9e_44a9_bafc_9797efa375cb rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "ActiveDevice" ;
+                                               rdfs:label "ActiveDevice"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_a9c586b4_b054_42d7_a8b2_26958696cca1
+:OWLClass_a9c586b4_b054_42d7_a8b2_26958696cca1 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_538f476f_6b76_49b3_8caf_8680d1be4897 ;
+                                               rdfs:comment "'Valve re-anchoring'" ;
+                                               rdfs:label "Valve re-anchoring"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_acf8ec37_d290_4430_8c98_3a5921f7e6d6
+:OWLClass_acf8ec37_d290_4430_8c98_3a5921f7e6d6 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskCategory ;
+                                               rdfs:comment "'Product Quality'" ;
+                                               rdfs:label "Product Quality"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_b664ace6_a359_4806_9bbf_9b0f69790954
+:OWLClass_b664ace6_a359_4806_9bbf_9b0f69790954 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 ;
+                                               rdfs:comment "'Cobalt toxicity'" ;
+                                               rdfs:label "Cobalt toxicity"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_b8a32fd7_5d77_47ff_884e_1226ad8e2d0e
+:OWLClass_b8a32fd7_5d77_47ff_884e_1226ad8e2d0e rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 ;
+                                               rdfs:comment "'Hyperglycaemic event'" ;
+                                               rdfs:label "Hyperglycaemic event"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_be7da638_2f78_46f3_b6f9_95e63ac996a3
+:OWLClass_be7da638_2f78_46f3_b6f9_95e63ac996a3 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "SoftwareRisk" ;
+                                               rdfs:label "SoftwareRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_c6e31026_c9b2_4b38_a462_92ca8956b568
+:OWLClass_c6e31026_c9b2_4b38_a462_92ca8956b568 rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "ImplantableDevice" ;
+                                               rdfs:label "ImplantableDevice"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_cb9e0090_c7a6_46c1_9e46_19616e1a3e3a
+:OWLClass_cb9e0090_c7a6_46c1_9e46_19616e1a3e3a rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 ;
+                                               rdfs:comment "'Haemolytic anaemia'" ;
+                                               rdfs:label "Haemolytic anaemia"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_cedeb3cf_af07_43b6_93e6_a4e1d9502be2
+:OWLClass_cedeb3cf_af07_43b6_93e6_a4e1d9502be2 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_4f2c72bc_e3e3_49a0_87f2_1ed50d957328 ;
+                                               rdfs:comment "'Premature battery depletion'" ;
+                                               rdfs:label "Premature battery depletion"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_d027e45b_83e8_4b59_ab36_2883be8d4c0e
+:OWLClass_d027e45b_83e8_4b59_ab36_2883be8d4c0e rdf:type owl:Class ;
+                                               rdfs:subClassOf :HealthEffect ;
+                                               rdfs:comment "Cybersecurity incident" ;
+                                               rdfs:label "Cybersecurity incident"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_d1aae51e_db22_444d_b30d_19f96fb985e5
+:OWLClass_d1aae51e_db22_444d_b30d_19f96fb985e5 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "InfectionRisk" ;
+                                               rdfs:label "InfectionRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_dc401312_7c37_421e_b21e_957f0fdb1209
+:OWLClass_dc401312_7c37_421e_b21e_957f0fdb1209 rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "SelfTestDevice" ;
+                                               rdfs:label "SelfTestDevice"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_dd8f9eac_65ae_415b_8c16_01de0db15193
+:OWLClass_dd8f9eac_65ae_415b_8c16_01de0db15193 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_538f476f_6b76_49b3_8caf_8680d1be4897 ;
+                                               rdfs:comment "'Implant removal'" ;
+                                               rdfs:label "Implant removal"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_e0560495_2c5f_4a90_af68_39abceb1ec8a
+:OWLClass_e0560495_2c5f_4a90_af68_39abceb1ec8a rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "SingleUseDevice" ;
+                                               rdfs:label "SingleUseDevice"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_e215b2d0_471d_4046_9615_69b133415db1
+:OWLClass_e215b2d0_471d_4046_9615_69b133415db1 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_538f476f_6b76_49b3_8caf_8680d1be4897 ;
+                                               rdfs:comment "'Lead extraction'" ;
+                                               rdfs:label "Lead extraction"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_e297f6a4_4e50_4f25_9863_264a392752f7
+:OWLClass_e297f6a4_4e50_4f25_9863_264a392752f7 rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskType ;
+                                               rdfs:comment "InterferenceRisk" ;
+                                               rdfs:label "InterferenceRisk"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_e556fdfe_4578_4f8e_aec2_42884a105cc2
+:OWLClass_e556fdfe_4578_4f8e_aec2_42884a105cc2 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_0021dc67_59c3_410f_9a2f_6d9ab4a5bdb4 ;
+                                               rdfs:comment "Embolic stroke" ;
+                                               rdfs:label "Embolic stroke"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_e841651a_b5b3_4b25_8879_77826400e54e
+:OWLClass_e841651a_b5b3_4b25_8879_77826400e54e rdf:type owl:Class ;
+                                               rdfs:subClassOf :Diagnostic_Error ;
+                                               rdfs:comment "'False negative HIV'" ;
+                                               rdfs:label "False negative HIV"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_ebc1c408_8da4_45c4_8bc9_dd6a4ec8537d
+:OWLClass_ebc1c408_8da4_45c4_8bc9_dd6a4ec8537d rdf:type owl:Class ;
+                                               rdfs:subClassOf :MedicalRiskCategory ;
+                                               rdfs:comment "'Device Safety'" ;
+                                               rdfs:label "Device Safety"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_f3cdb26e_ff04_4cf2_835f_c2fd97cffc5c
+:OWLClass_f3cdb26e_ff04_4cf2_835f_c2fd97cffc5c rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 ;
+                                               rdfs:comment "'Drug overdose'" ;
+                                               rdfs:label "Drug overdose"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_f5cca5f6_28a0_484c_8d64_572bc904a598
+:OWLClass_f5cca5f6_28a0_484c_8d64_572bc904a598 rdf:type owl:Class ;
+                                               rdfs:subClassOf :DeviceType ;
+                                               rdfs:comment "InVitroDiagnosticDevice" ;
+                                               rdfs:label "InVitroDiagnosticDevice"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_fc5bb5c7_57e1_47c0_a184_b39a35692a4b
+:OWLClass_fc5bb5c7_57e1_47c0_a184_b39a35692a4b rdf:type owl:Class ;
+                                               rdfs:subClassOf :Country ;
+                                               rdfs:comment "America" ;
+                                               rdfs:label "America"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLClass_fec1edfa_c31b_4109_bfc4_53d5935e7721
+:OWLClass_fec1edfa_c31b_4109_bfc4_53d5935e7721 rdf:type owl:Class ;
+                                               rdfs:subClassOf :OWLClass_65ddd66f_6593_4880_9f1f_c827701b3077 ;
+                                               rdfs:comment "'SAR heating injury'" ;
+                                               rdfs:label "SAR heating injury"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Regulatory
+:Regulatory rdf:type owl:Class ;
+            rdfs:comment "Regulatories linked to the device" ;
+            rdfs:label "Regulatory" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#RegulatoryFramework
+:RegulatoryFramework rdf:type owl:Class ;
+                     rdfs:subClassOf :Regulatory ;
+                     rdfs:comment "Regulatory system applicable to the device (e.g., MDR/IVDR)" ;
+                     rdfs:label "Regulatory Framework" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Risk
+:Risk rdf:type owl:Class ;
+      rdfs:comment "Identified risk associated with a device or incident" ;
+      rdfs:label "Risk" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#RiskSeverity
+:RiskSeverity rdf:type owl:Class ;
+              rdfs:subClassOf :Risk ;
+              rdfs:comment "Severity level of the risk" ;
+              rdfs:label "Risk Severity" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#A0101
+:A0101 rdf:type owl:NamedIndividual ,
+                :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+       rdfs:label "A0101" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#A0302
+:A0302 rdf:type owl:NamedIndividual ,
+                :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+       rdfs:label "A0302" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#A0501
+:A0501 rdf:type owl:NamedIndividual ,
+                :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+       rdfs:label "A0501" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#ActiveImplant
+:ActiveImplant rdf:type owl:NamedIndividual ,
+                        :OWLClass_a1c73c92_73b3_41a4_ba56_a0f44a65a2d7 ;
+               rdfs:label "ActiveImplant" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Active_Device
+:Active_Device rdf:type owl:NamedIndividual ,
+                        :OWLClass_a8f3a1b4_5d9e_44a9_bafc_9797efa375cb ;
+               rdfs:label "Active_Device" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Belgium
+:Belgium rdf:type owl:NamedIndividual ,
+                  :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+         rdfs:label "Belgium" .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource :Belgium ;
+   owl:annotatedProperty rdf:type ;
+   owl:annotatedTarget :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+   rdfs:label ""
+ ] .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#ClassIII
+:ClassIII rdf:type owl:NamedIndividual ,
+                   :MedicalRiskClass ;
+          rdfs:label "ClassIII" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#ClassIIb
+:ClassIIb rdf:type owl:NamedIndividual ,
+                   :MedicalRiskClass ;
+          rdfs:label "ClassIIb" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Critical
+:Critical rdf:type owl:NamedIndividual ,
+                   :RiskSeverity ;
+          rdfs:label "Critical" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Device_malfunction_-_premature_battery_depletion
+:Device_malfunction_-_premature_battery_depletion rdf:type owl:NamedIndividual ,
+                                                           :OWLClass_cedeb3cf_af07_43b6_93e6_a4e1d9502be2 ;
+                                                  rdfs:label "Device_malfunction_-_premature_battery_depletion" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Device_malfunction_-_stent_fracture
+:Device_malfunction_-_stent_fracture rdf:type owl:NamedIndividual ,
+                                              :OWLClass_770257db_8f04_46b2_986b_64ff016b037c ;
+                                     rdfs:label "Device_malfunction_-_stent_fracture" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#European_Union
+:European_Union rdf:type owl:NamedIndividual ,
+                         :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+                rdfs:label "European_Union" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#France
+:France rdf:type owl:NamedIndividual ,
+                 :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+        rdfs:label "France" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Germany
+:Germany rdf:type owl:NamedIndividual ,
+                  :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+         rdfs:label "Germany" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#ImpantableActiveDevice
+:ImpantableActiveDevice rdf:type owl:NamedIndividual ,
+                                 :OWLClass_00c06bcc_0c14_4940_a760_1348bf6f3c67 ;
+                        rdfs:label "ImpantableActiveDevice" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Implantable_Device
+:Implantable_Device rdf:type owl:NamedIndividual ,
+                             :OWLClass_c6e31026_c9b2_4b38_a462_92ca8956b568 ;
+                    rdfs:label "Implantable_Device" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#InSituCorrection
+:InSituCorrection rdf:type owl:NamedIndividual ,
+                           :ActionType ;
+                  rdfs:label "InSituCorrection" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#InjuryRisk
+:InjuryRisk rdf:type owl:NamedIndividual ,
+                     :OWLClass_4e03a2e7_0dbf_43a8_b444_a0756ef73632 ;
+            rdfs:label "InjuryRisk" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Ireland
+:Ireland rdf:type owl:NamedIndividual ,
+                  :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+         rdfs:label "Ireland" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Italy
+:Italy rdf:type owl:NamedIndividual ,
+                :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+       rdfs:label "Italy" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MAN-003
+:MAN-003 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :hasCompetentAutority <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Bundesinstitut_für_Arzneimittel_und_Medizinprodukte_(BfArM)> ;
+         :hasCountry :Germany ;
+         :authorizationNumber "DE/2017/009012" ;
+         :contactEmail "regulatory@siemens-healthineers.com" ;
+         :eudamedSrn "SRN-DE-MED-0003" ;
+         :manufacturerName "Siemens Healthineers AG" ;
+         rdfs:label "MAN-003" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MAN-004
+:MAN-004 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :hasCompetentAutority <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Rijksinstituut_voor_Volksgezondheid_en_Milieu_(RIVM)> ;
+         :hasCountry :Netherlands ;
+         :authorizationNumber "NL/2017/003456" ;
+         :contactEmail "regulatory@philips.com" ;
+         :eudamedSrn "SRN-NL-MED-0004" ;
+         :manufacturerName "Philips Medical Systems" ;
+         rdfs:label "MAN-004" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MAN-005
+:MAN-005 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :hasCompetentAutority <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Bundesinstitut_für_Arzneimittel_und_Medizinprodukte_(BfArM)> ;
+         :hasCountry :Germany ;
+         :authorizationNumber "DE/2017/007890" ;
+         :contactEmail "regulatory@roche.com" ;
+         :eudamedSrn "SRN-DE-MED-0005" ;
+         :manufacturerName "Roche Diagnostics GmbH" ;
+         rdfs:label "MAN-005" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MDR
+:MDR rdf:type owl:NamedIndividual ,
+              :RegulatoryFramework ;
+     rdfs:label "MDR" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#MalfunctionRisk
+:MalfunctionRisk rdf:type owl:NamedIndividual ,
+                          :OWLClass_82d1094b_3548_4847_8a38_ce84a53dbaaf ;
+                 rdfs:label "MalfunctionRisk" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Moderate
+:Moderate rdf:type owl:NamedIndividual ,
+                   :RiskSeverity ;
+          rdfs:label "Moderate" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Netherlands
+:Netherlands rdf:type owl:NamedIndividual ,
+                      :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+             rdfs:label "Netherlands" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_003f1a87_9939_4c38_b149_e61d4eacc23a
+:OWLNamedIndividual_003f1a87_9939_4c38_b149_e61d4eacc23a rdf:type owl:NamedIndividual ,
+                                                                  :MedicalDevice ;
+                                                         :hasDeviceType :ImpantableActiveDevice ;
+                                                         :hasManufacturer :OWLNamedIndividual_f2b54f41_0694_4a1e_868e_4f353db42a31 ;
+                                                         :hasRegulatoryFramework :MDR ;
+                                                         :hasRiskClass :ClassIIb ;
+                                                         :deviceName "SYNERGY Stent System" ;
+                                                         :intendedPurpose "Drug-eluting coronary stent" ;
+                                                         :isActive "false"^^xsd:boolean ,
+                                                                   "false" ;
+                                                         :isImplantable "true"^^xsd:boolean ,
+                                                                        "true" ;
+                                                         :isIvd "false"^^xsd:boolean ,
+                                                                "false" ;
+                                                         :isReusable "false"^^xsd:boolean ,
+                                                                     "false" ;
+                                                         :udiDi "(01)08714729002817" ;
+                                                         rdfs:label "DEV-004"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_05cdadac_72c0_4d0e_968b_f9c04a46c6d6
+:OWLNamedIndividual_05cdadac_72c0_4d0e_968b_f9c04a46c6d6 rdf:type owl:NamedIndividual ,
+                                                                  :Manufacturer ;
+                                                         :hasCompetentAutority <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Health_Products_Regulatory_Authority_(HPRA)> ;
+                                                         :hasCountry :Ireland ;
+                                                         :authorizationNumber "IE/2017/001234" ;
+                                                         :contactEmail "regulatory@medtronic.com" ;
+                                                         :eudamedSrn "SRN-IE-MED-0001" ;
+                                                         :manufacturerName "Medtronic plc" ;
+                                                         rdfs:label "MAN-001"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_0bb9dda0_5b28_4946_b5b5_973603d8d247
+:OWLNamedIndividual_0bb9dda0_5b28_4946_b5b5_973603d8d247 rdf:type owl:NamedIndividual ,
+                                                                  :Risk ;
+                                                         :hasAffectedDeviceType :Implantable_Device ;
+                                                         :hasDeviceType :Implantable_Device ;
+                                                         :hasHealtEffect :OWLNamedIndividual_c363d575_7fca_4dfc_890e_96ccd25242ff ;
+                                                         :hasIrmdfCode :OWLNamedIndividual_c363d575_7fca_4dfc_890e_96ccd25242ff ;
+                                                         :hasRiskSeverity :Serious ;
+                                                         :hasRiskType :InjuryRisk ;
+                                                         :riskDescription "Unintended displacement of implant from intended anatomical position" ;
+                                                         :riskName "Device migration - implant" ;
+                                                         :riskProbability "Low" ;
+                                                         rdfs:label "RSK-005"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_1840a1fc_7d04_48f3_b807_06e5dc41801b
+:OWLNamedIndividual_1840a1fc_7d04_48f3_b807_06e5dc41801b rdf:type owl:NamedIndividual ,
+                                                                  :MedicalDevice ;
+                                                         :hasDeviceType :ImpantableActiveDevice ;
+                                                         :hasManufacturer :OWLNamedIndividual_e27ba9a8_0b18_4dfc_b330_11d4449d5c57 ;
+                                                         :hasRegulatoryFramework :MDR ;
+                                                         :hasRiskClass :ClassIII ;
+                                                         :deviceName "Portico Transcatheter Heart Valve" ;
+                                                         :intendedPurpose "Transcatheter aortic valve replacement (TAVI)" ;
+                                                         :isActive "false"^^xsd:boolean ,
+                                                                   "false" ;
+                                                         :isImplantable "true"^^xsd:boolean ,
+                                                                        "true" ;
+                                                         :isIvd "false"^^xsd:boolean ,
+                                                                "false" ;
+                                                         :isReusable "false"^^xsd:boolean ,
+                                                                     "false" ;
+                                                         :udiDi "(01)00800002222291" ;
+                                                         rdfs:label "DEV-003"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_214ce985_e37e_45ba_872f_ea24314d979b
+:OWLNamedIndividual_214ce985_e37e_45ba_872f_ea24314d979b rdf:type owl:NamedIndividual ,
+                                                                  :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+                                                         rdfs:label "A0102"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_29bc465b_ec5d_4e11_95c3_a2b3126aefaf
+:OWLNamedIndividual_29bc465b_ec5d_4e11_95c3_a2b3126aefaf rdf:type owl:NamedIndividual ,
+                                                                  :Incident ;
+                                                         :hasCountryReported :Italy ;
+                                                         :hasDevice :OWLNamedIndividual_1840a1fc_7d04_48f3_b807_06e5dc41801b ;
+                                                         :hasIncidentType :SeriousIncident ;
+                                                         :hasReportingEntity :OWLNamedIndividual_e27ba9a8_0b18_4dfc_b330_11d4449d5c57 ;
+                                                         :hasRisk :OWLNamedIndividual_0bb9dda0_5b28_4946_b5b5_973603d8d247 ;
+                                                         :correctiveActionTaken "true"^^xsd:boolean ;
+                                                         :detectionDate "2024-02-18"^^xsd:date ;
+                                                         :eudametIncidentRef "EU-INC-2024-000003" ;
+                                                         :eventDate "2024-02-15"^^xsd:date ;
+                                                         :incidentDescription "Portico valve showed paravalvular leak grade III due to partial migration 2 weeks post-TAVI procedure." ;
+                                                         :patientAge 67 ;
+                                                         :patientSex "Male" ;
+                                                         :reportDate "2024-02-20"^^xsd:date ;
+                                                         rdfs:label "INC-003"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_2fb90920_1fea_44d0_82ef_5c525a10ddc7
+:OWLNamedIndividual_2fb90920_1fea_44d0_82ef_5c525a10ddc7 rdf:type owl:NamedIndividual ,
+                                                                  :MedicalDevice ;
+                                                         :hasDeviceType :ImpantableActiveDevice ;
+                                                         :hasManufacturer :OWLNamedIndividual_05cdadac_72c0_4d0e_968b_f9c04a46c6d6 ;
+                                                         :hasRegulatoryFramework :MDR ;
+                                                         :hasRiskClass :ClassIII ;
+                                                         :deviceName "HeartMate 3 LVAD" ;
+                                                         :intendedPurpose "Ventricular assist device for end-stage heart failure" ;
+                                                         :isActive "true"^^xsd:boolean ,
+                                                                   "true" ;
+                                                         :isImplantable "true"^^xsd:boolean ,
+                                                                        "true" ;
+                                                         :isIvd "false"^^xsd:boolean ,
+                                                                "false" ;
+                                                         :isReusable "false"^^xsd:boolean ,
+                                                                     "false" ;
+                                                         :udiDi "(01)00380740009095" ;
+                                                         rdfs:label "DEV-001"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_44760906_8198_42e3_820d_8a9cbc218113
+:OWLNamedIndividual_44760906_8198_42e3_820d_8a9cbc218113 rdf:type owl:NamedIndividual ,
+                                                                  :Incident ;
+                                                         :hasCountryReported :Netherlands ;
+                                                         :hasDevice :OWLNamedIndividual_75e91f5e_d984_490a_a671_78b32de926ea ;
+                                                         :hasIncidentType :SeriousIncident ;
+                                                         :hasReportingEntity :OWLNamedIndividual_f2b54f41_0694_4a1e_868e_4f353db42a31 ;
+                                                         :hasRisk :OWLNamedIndividual_9af1cb21_c9c1_4ca9_8353_009334e23160 ;
+                                                         :correctiveActionTaken "true"^^xsd:boolean ;
+                                                         :detectionDate "2024-03-16"^^xsd:date ;
+                                                         :eudametIncidentRef "EU-INC-2024-000005" ;
+                                                         :eventDate "2024-03-12"^^xsd:date ;
+                                                         :incidentDescription "ACUITY X4 lead dislodgement to right ventricle requiring fluoroscopy-guided repositioning." ;
+                                                         :patientAge 63 ;
+                                                         :patientSex "Male" ;
+                                                         :reportDate "2024-03-18"^^xsd:date ;
+                                                         rdfs:label "INC-005"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_45a3db01_a4e0_43f0_b5c8_2f972073965d
+:OWLNamedIndividual_45a3db01_a4e0_43f0_b5c8_2f972073965d rdf:type owl:NamedIndividual ,
+                                                                  :IncidentCorrectiveAction ;
+                                                         :hasActionType :InSituCorrection ;
+                                                         :hasCountryAffected :European_Union ;
+                                                         :hasIncident :OWLNamedIndividual_29bc465b_ec5d_4e11_95c3_a2b3126aefaf ;
+                                                         :actionDate "2024-03-15"^^xsd:date ;
+                                                         :closureDate "2024-05-30"^^xsd:date ;
+                                                         :description "Enhanced deployment training and updated IFU for Portico valve implantation technique. New implantation checklist mandatory for all TAVI centres." ;
+                                                         :devicesAffected 320 ;
+                                                         :scope "Portico THV sizes 23mm and 25mm from lots before 2023-11" ;
+                                                         :status "Closed" ;
+                                                         rdfs:label "FSCA-003"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_5d76f849_fbc5_4dfa_8698_049c42acf294
+:OWLNamedIndividual_5d76f849_fbc5_4dfa_8698_049c42acf294 rdf:type owl:NamedIndividual ,
+                                                                  :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+                                                         rdfs:label "A0402"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_5f9c0621_fd8b_492b_a2d1_1a5db41a4b5b
+:OWLNamedIndividual_5f9c0621_fd8b_492b_a2d1_1a5db41a4b5b rdf:type owl:NamedIndividual ,
+                                                                  :IncidentCorrectiveAction ;
+                                                         :hasActionType :SafetyAlert ;
+                                                         :hasCountryAffected :European_Union ;
+                                                         :hasIncident :OWLNamedIndividual_727eca80_2ab8_4db6_bffd_c41f8e3e3f6b ;
+                                                         :actionDate "2024-02-01"^^xsd:date ;
+                                                         :description "Safety alert issued to all implanting centres regarding anticoagulation protocol update for HeartMate 3 to reduce device thrombosis risk. INR target range revised to 2.0–3.0." ;
+                                                         :devicesAffected 850 ;
+                                                         :scope "All HeartMate 3 LVAD units implanted since 2020" ;
+                                                         :status "Open" ;
+                                                         rdfs:label "FSCA-001"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_61515360_c4b2_4d9b_a237_919a594054db
+:OWLNamedIndividual_61515360_c4b2_4d9b_a237_919a594054db rdf:type owl:NamedIndividual ,
+                                                                  :Risk ;
+                                                         :hasAffectedDeviceType :ImpantableActiveDevice ;
+                                                         :hasDeviceType :ImpantableActiveDevice ;
+                                                         :hasHealtEffect :OWLNamedIndividual_c67f7a70_ad96_408c_a038_a7f183fa7d2f ;
+                                                         :hasIrmdfCode :OWLNamedIndividual_c67f7a70_ad96_408c_a038_a7f183fa7d2f ;
+                                                         :hasRiskSeverity :Critical ;
+                                                         :hasRiskType :InjuryRisk ;
+                                                         :riskDescription "Thrombus formation on device surface causing embolic events" ;
+                                                         :riskName "Thrombosis - device-related" ;
+                                                         :riskProbability "Low" ;
+                                                         rdfs:label "RSK-003"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_622fe51f_333d_4831_b6ee_b59356b48649
+:OWLNamedIndividual_622fe51f_333d_4831_b6ee_b59356b48649 rdf:type owl:NamedIndividual ,
+                                                                  :IncidentCorrectiveAction ;
+                                                         :hasActionType :InSituCorrection ;
+                                                         :hasCountryAffected :European_Union ;
+                                                         :actionDate "2024-05-04"^^xsd:date ;
+                                                         :closureDate "2024-09-30"^^xsd:date ;
+                                                         :description "Enhanced surveillance programme: annual DEXA scan and serum particle monitoring for patients with affected tibial inserts. Patients contacted individually." ;
+                                                         :devicesAffected 780 ;
+                                                         :scope "Persona Knee tibial inserts with lot numbers PN-2019-* to PN-2021-*" ;
+                                                         :status "Closed" ;
+                                                         rdfs:label "FSCA-005"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_727eca80_2ab8_4db6_bffd_c41f8e3e3f6b
+:OWLNamedIndividual_727eca80_2ab8_4db6_bffd_c41f8e3e3f6b rdf:type owl:NamedIndividual ,
+                                                                  :Incident ;
+                                                         :hasCountryReported :Germany ;
+                                                         :hasDevice :OWLNamedIndividual_2fb90920_1fea_44d0_82ef_5c525a10ddc7 ;
+                                                         :hasIncidentType :SeriousIncident ;
+                                                         :hasReportingEntity :OWLNamedIndividual_05cdadac_72c0_4d0e_968b_f9c04a46c6d6 ;
+                                                         :hasRisk :OWLNamedIndividual_61515360_c4b2_4d9b_a237_919a594054db ;
+                                                         :correctiveActionTaken "true"^^xsd:boolean ;
+                                                         :detectionDate "2024-01-10"^^xsd:date ;
+                                                         :eudametIncidentRef "EU-INC-2024-000001" ;
+                                                         :eventDate "2024-01-08"^^xsd:date ;
+                                                         :incidentDescription "Patient implanted with HeartMate 3 LVAD developed ischemic stroke 6 months post-implant. Device thrombus confirmed by echocardiography." ;
+                                                         :patientAge 58 ;
+                                                         :patientSex "Male" ;
+                                                         :reportDate "2024-01-15"^^xsd:date ;
+                                                         rdfs:label "INC-001"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_75e91f5e_d984_490a_a671_78b32de926ea
+:OWLNamedIndividual_75e91f5e_d984_490a_a671_78b32de926ea rdf:type owl:NamedIndividual ,
+                                                                  :MedicalDevice ;
+                                                         :hasDeviceType :ActiveImplant ;
+                                                         :hasManufacturer :OWLNamedIndividual_f2b54f41_0694_4a1e_868e_4f353db42a31 ;
+                                                         :hasRegulatoryFramework :MDR ;
+                                                         :hasRiskClass :ClassIII ;
+                                                         :deviceName "ACUITY X4 Quadripolar LV Lead" ;
+                                                         :intendedPurpose "Cardiac resynchronization therapy lead" ;
+                                                         :isActive "true"^^xsd:boolean ,
+                                                                   "true" ;
+                                                         :isImplantable "true"^^xsd:boolean ,
+                                                                        "true" ;
+                                                         :isIvd "false"^^xsd:boolean ,
+                                                                "false" ;
+                                                         :isReusable "false"^^xsd:boolean ,
+                                                                     "false" ;
+                                                         :udiDi "(01)08714729004873" ;
+                                                         rdfs:label "DEV-005"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_8c31b90e_bd83_480e_8261_e52a524956a7
+:OWLNamedIndividual_8c31b90e_bd83_480e_8261_e52a524956a7 rdf:type owl:NamedIndividual ,
+                                                                  :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+                                                         rdfs:label "A0202"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_9af1cb21_c9c1_4ca9_8353_009334e23160
+:OWLNamedIndividual_9af1cb21_c9c1_4ca9_8353_009334e23160 rdf:type owl:NamedIndividual ,
+                                                                  :Risk ;
+                                                         :hasAffectedDeviceType :ActiveImplant ;
+                                                         :hasDeviceType :ActiveImplant ;
+                                                         :hasHealtEffect :OWLNamedIndividual_5d76f849_fbc5_4dfa_8698_049c42acf294 ;
+                                                         :hasIrmdfCode :A0302 ;
+                                                         :hasRiskSeverity :Serious ;
+                                                         :hasRiskType :MalfunctionRisk ;
+                                                         :riskDescription "Cardiac lead displacement requiring repositioning or replacement" ;
+                                                         :riskName "Lead dislodgement" ;
+                                                         :riskProbability "Medium" ;
+                                                         rdfs:label "RSK-006"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_9bfb2602_0746_40c6_afb3_b9169374498e
+:OWLNamedIndividual_9bfb2602_0746_40c6_afb3_b9169374498e rdf:type owl:NamedIndividual ,
+                                                                  :Risk ;
+                                                         :hasAffectedDeviceType :Implantable_Device ;
+                                                         :hasDeviceType :Implantable_Device ;
+                                                         :hasHealtEffect :OWLNamedIndividual_214ce985_e37e_45ba_872f_ea24314d979b ;
+                                                         :hasIrmdfCode :OWLNamedIndividual_214ce985_e37e_45ba_872f_ea24314d979b ;
+                                                         :hasRiskSeverity :Critical ;
+                                                         :hasRiskType :MalfunctionRisk ;
+                                                         :riskDescription "Structural failure of mechanical components under physiological load" ;
+                                                         :riskName "Device failure - mechanical" ;
+                                                         :riskProbability "Medium" ;
+                                                         rdfs:label "RSK-002"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_9e6c49e1_6bde_43da_89cb_cc14820a9d7f
+:OWLNamedIndividual_9e6c49e1_6bde_43da_89cb_cc14820a9d7f rdf:type owl:NamedIndividual ,
+                                                                  :MedicalDevice ;
+                                                         :hasDeviceType :ActiveImplant ;
+                                                         :hasManufacturer :OWLNamedIndividual_05cdadac_72c0_4d0e_968b_f9c04a46c6d6 ;
+                                                         :hasRegulatoryFramework :MDR ;
+                                                         :hasRiskClass :ClassIII ;
+                                                         :deviceName "Micra AV Transcatheter Pacing System" ;
+                                                         :intendedPurpose "Leadless cardiac pacemaker for atrioventricular synchrony" ;
+                                                         :isActive "true"^^xsd:boolean ,
+                                                                   "true" ;
+                                                         :isImplantable "true"^^xsd:boolean ,
+                                                                        "true" ;
+                                                         :isIvd "false"^^xsd:boolean ,
+                                                                "false" ;
+                                                         :isReusable "false"^^xsd:boolean ,
+                                                                     "false" ;
+                                                         :udiDi "(01)00380740009112" ;
+                                                         rdfs:label "DEV-002"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_a8c0f166_4410_421a_a573_c42733c87898
+:OWLNamedIndividual_a8c0f166_4410_421a_a573_c42733c87898 rdf:type owl:NamedIndividual ,
+                                                                  :Risk ;
+                                                         :hasAffectedDeviceType :ActiveImplant ;
+                                                         :hasDeviceType :ActiveImplant ;
+                                                         :hasHealtEffect :A0501 ;
+                                                         :hasIrmdfCode :A0501 ;
+                                                         :hasRiskSeverity :Critical ;
+                                                         :hasRiskType :MalfunctionRisk ;
+                                                         :riskDescription "Battery end-of-life earlier than specified" ;
+                                                         :riskName "Battery depletion - premature" ;
+                                                         :riskProbability "Low" ;
+                                                         rdfs:label "RSK-009"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_a8fcc6ee_388a_4cbc_bcf6_bf9ea85496be
+:OWLNamedIndividual_a8fcc6ee_388a_4cbc_bcf6_bf9ea85496be rdf:type owl:NamedIndividual ,
+                                                                  :Incident ;
+                                                         :hasCountryReported :Spain ;
+                                                         :hasDevice :OWLNamedIndividual_003f1a87_9939_4c38_b149_e61d4eacc23a ;
+                                                         :hasIncidentType :SeriousIncident ;
+                                                         :hasReportingEntity :OWLNamedIndividual_f2b54f41_0694_4a1e_868e_4f353db42a31 ;
+                                                         :hasRisk :OWLNamedIndividual_9bfb2602_0746_40c6_afb3_b9169374498e ;
+                                                         :correctiveActionTaken "false"^^xsd:boolean ;
+                                                         :detectionDate "2024-03-03"^^xsd:date ;
+                                                         :eudametIncidentRef "EU-INC-2024-000004" ;
+                                                         :eventDate "2024-02-28"^^xsd:date ;
+                                                         :incidentDescription "SYNERGY stent fracture detected on angiography 18 months post-implant causing in-stent restenosis." ;
+                                                         :patientAge 55 ;
+                                                         :patientSex "Female" ;
+                                                         :reportDate "2024-03-05"^^xsd:date ;
+                                                         rdfs:label "INC-004"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_c363d575_7fca_4dfc_890e_96ccd25242ff
+:OWLNamedIndividual_c363d575_7fca_4dfc_890e_96ccd25242ff rdf:type owl:NamedIndividual ,
+                                                                  :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+                                                         rdfs:label "A0301"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_c67f7a70_ad96_408c_a038_a7f183fa7d2f
+:OWLNamedIndividual_c67f7a70_ad96_408c_a038_a7f183fa7d2f rdf:type owl:NamedIndividual ,
+                                                                  :OWLClass_907d13cf_8c65_4dc6_a16a_855b4242af5d ;
+                                                         rdfs:label "A0201"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_cabab331_531e_49a4_8339_22ad7a800a89
+:OWLNamedIndividual_cabab331_531e_49a4_8339_22ad7a800a89 rdf:type owl:NamedIndividual ,
+                                                                  :Incident ;
+                                                         :hasCountryReported :France ;
+                                                         :hasDevice :OWLNamedIndividual_9e6c49e1_6bde_43da_89cb_cc14820a9d7f ;
+                                                         :hasHealtEffect :OWLNamedIndividual_8c31b90e_bd83_480e_8261_e52a524956a7 ;
+                                                         :hasIncidentType :SeriousIncident ;
+                                                         :hasReportingEntity :OWLNamedIndividual_05cdadac_72c0_4d0e_968b_f9c04a46c6d6 ;
+                                                         :hasRisk :OWLNamedIndividual_a8c0f166_4410_421a_a573_c42733c87898 ;
+                                                         :correctiveActionTaken "true"^^xsd:boolean ;
+                                                         :detectionDate "2024-02-01"^^xsd:date ;
+                                                         :eudametIncidentRef "EU-INC-2024-000002" ;
+                                                         :eventDate "2024-01-29"^^xsd:date ;
+                                                         :incidentDescription "Micra AV pacemaker reached elective replacement indicator 14 months earlier than expected longevity specification." ;
+                                                         :patientAge 72 ;
+                                                         :patientSex "Female" ;
+                                                         :reportDate "2024-02-03"^^xsd:date ;
+                                                         rdfs:comment "INC-002" ;
+                                                         rdfs:label "INC-002"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_e0986cd0_57a0_4f8c_80ad_eeb943a5a6ea
+:OWLNamedIndividual_e0986cd0_57a0_4f8c_80ad_eeb943a5a6ea rdf:type owl:NamedIndividual ,
+                                                                  :IncidentCorrectiveAction ;
+                                                         :hasActionType :SafetyAlert ;
+                                                         :hasCountryAffected :European_Union ;
+                                                         :hasIncident :OWLNamedIndividual_44760906_8198_42e3_820d_8a9cbc218113 ;
+                                                         :actionDate "2024-04-10"^^xsd:date ;
+                                                         :description "Safety communication to implanting cardiologists regarding optimal fixation technique for ACUITY X4 lead. Enhanced fluoroscopy verification protocol at implantation." ;
+                                                         :devicesAffected 2100 ;
+                                                         :scope "All ACUITY X4 quadripolar LV leads" ;
+                                                         :status "Open" ;
+                                                         rdfs:label "FSCA-004"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_e27ba9a8_0b18_4dfc_b330_11d4449d5c57
+:OWLNamedIndividual_e27ba9a8_0b18_4dfc_b330_11d4449d5c57 rdf:type owl:NamedIndividual ,
+                                                                  :Manufacturer ;
+                                                         :hasCompetentAutority <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Bundesinstitut_für_Arzneimittel_und_Medizinprodukte_(BfArM)> ;
+                                                         :hasCountry :Germany ;
+                                                         :authorizationNumber "DE/2017/005678" ;
+                                                         :contactEmail "regulatory@abbott.com" ;
+                                                         :eudamedSrn "SRN-DE-MED-0002" ;
+                                                         :manufacturerName "Abbott Medical Devices" ;
+                                                         rdfs:label "MAN-002"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_f2b54f41_0694_4a1e_868e_4f353db42a31
+:OWLNamedIndividual_f2b54f41_0694_4a1e_868e_4f353db42a31 rdf:type owl:NamedIndividual ,
+                                                                  :Manufacturer ;
+                                                         :hasCompetentAutority <http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Health_Products_Regulatory_Authority_(HPRA)> ;
+                                                         :hasCountry :Ireland ;
+                                                         :authorizationNumber "IE/2017/002345" ;
+                                                         :contactEmail "regulatory@bsci.com" ;
+                                                         :eudamedSrn "SRN-IE-MED-0006" ;
+                                                         :manufacturerName "Boston Scientific Corporation" ;
+                                                         rdfs:label "MAN-006"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#OWLNamedIndividual_fa2f92e5_7f6d_4cb4_b06e_8089c621e20f
+:OWLNamedIndividual_fa2f92e5_7f6d_4cb4_b06e_8089c621e20f rdf:type owl:NamedIndividual ,
+                                                                  :IncidentCorrectiveAction ;
+                                                         :hasActionType :Recall ;
+                                                         :hasCountryAffected :European_Union ,
+                                                                             :United_Kingdom ;
+                                                         :hasIncident :OWLNamedIndividual_cabab331_531e_49a4_8339_22ad7a800a89 ;
+                                                         :actionDate "2024-02-28"^^xsd:date ;
+                                                         :closureDate "2024-05-31"^^xsd:date ;
+                                                         :description "Voluntary recall of affected Micra AV lots due to premature battery depletion. Replacement units provided. 97% of affected devices successfully replaced." ;
+                                                         :devicesAffected 1240 ;
+                                                         :scope "Micra AV lots manufactured between 2022-09 and 2023-03" ;
+                                                         :status "Closed" ;
+                                                         rdfs:label "FSCA-002"@en .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#RSK-001
+:RSK-001 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :hasAffectedDeviceType :Active_Device ;
+         :hasDeviceType :Active_Device ;
+         :hasHealtEffect :A0101 ;
+         :hasIrmdfCode :A0101 ;
+         :hasRiskSeverity :Critical ;
+         :hasRiskType :MalfunctionRisk ;
+         :riskDescription "Complete loss of electrical function leading to device shutdown" ;
+         :riskName "Device failure - electrical" ;
+         :riskProbability "Low" ;
+         rdfs:label "RSK-001" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#RSK-004
+:RSK-004 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :hasAffectedDeviceType :ActiveImplant ;
+         :hasDeviceType :ActiveImplant ;
+         :hasHealtEffect :OWLNamedIndividual_8c31b90e_bd83_480e_8261_e52a524956a7 ;
+         :hasIrmdfCode :OWLNamedIndividual_8c31b90e_bd83_480e_8261_e52a524956a7 ;
+         :hasRiskSeverity :Serious ;
+         :hasRiskType :InjuryRisk ;
+         :riskDescription "Mechanical destruction of red blood cells by pump mechanism" ;
+         :riskName "Hemolysis - pump-induced" ;
+         :riskProbability "Low" ;
+         rdfs:label "RSK-004" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Recall
+:Recall rdf:type owl:NamedIndividual ,
+                 :ActionType ;
+        rdfs:label "Recall" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#SafetyAlert
+:SafetyAlert rdf:type owl:NamedIndividual ,
+                      :ActionType ;
+             rdfs:label "SafetyAlert" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Serious
+:Serious rdf:type owl:NamedIndividual ,
+                  :RiskSeverity ;
+         rdfs:label "Serious" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#SeriousIncident
+:SeriousIncident rdf:type owl:NamedIndividual ,
+                          :IncidentType ;
+                 rdfs:label "SeriousIncident" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Serious_patient_injury_-_embolic_stroke
+:Serious_patient_injury_-_embolic_stroke rdf:type owl:NamedIndividual ,
+                                                  :OWLClass_e556fdfe_4578_4f8e_aec2_42884a105cc2 ;
+                                         rdfs:label "Serious_patient_injury_-_embolic_stroke" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Spain
+:Spain rdf:type owl:NamedIndividual ,
+                :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+       rdfs:label "Spain" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Surgical_intervention_required_-_lead_extraction
+:Surgical_intervention_required_-_lead_extraction rdf:type owl:NamedIndividual ,
+                                                           :OWLClass_e215b2d0_471d_4046_9615_69b133415db1 ;
+                                                  rdfs:label "Surgical_intervention_required_-_lead_extraction" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Surgical_intervention_required_-_valve_re-anchoring
+:Surgical_intervention_required_-_valve_re-anchoring rdf:type owl:NamedIndividual ,
+                                                              :OWLClass_a9c586b4_b054_42d7_a8b2_26958696cca1 ;
+                                                     rdfs:label "Surgical_intervention_required_-_valve_re-anchoring" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Switzerland
+:Switzerland rdf:type owl:NamedIndividual ,
+                      :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+             rdfs:label "Switzerland" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#United_Kingdom
+:United_Kingdom rdf:type owl:NamedIndividual ,
+                         :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664 ;
+                rdfs:label "United_Kingdom" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Bundesinstitut_für_Arzneimittel_und_Medizinprodukte_(BfArM)
+<http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Bundesinstitut_für_Arzneimittel_und_Medizinprodukte_(BfArM)> rdf:type owl:NamedIndividual ,
+                                                                                                                                                                  :CompetentAutority ;
+                                                                                                                                                         rdfs:label "Bundesinstitut_für_Arzneimittel_und_Medizinprodukte_(BfArM)'" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Health_Products_Regulatory_Authority_(HPRA)
+<http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Health_Products_Regulatory_Authority_(HPRA)> rdf:type owl:NamedIndividual ,
+                                                                                                                                                  :CompetentAutority ;
+                                                                                                                                         rdfs:label "Health_Products_Regulatory_Authority_(HPRA)'" .
+
+
+###  http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Rijksinstituut_voor_Volksgezondheid_en_Milieu_(RIVM)
+<http://example.org/Ontology_of_European_High-Risk_Medical_Devices_and_In_Vitro_Diagnostics#Rijksinstituut_voor_Volksgezondheid_en_Milieu_(RIVM)> rdf:type owl:NamedIndividual ,
+                                                                                                                                                           :CompetentAutority ;
+                                                                                                                                                  rdfs:label "Rijksinstituut_voor_Volksgezondheid_en_Milieu_(RIVM)'" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Diagnostic_Error
+                :OWLClass_3542f9f5_fbd6_46e8_a258_5cf29a2217f3
+                :OWLClass_54b95ff0_323b_473f_b730_50b67ab2f9fa
+                :OWLClass_89d38d74_056e_40d1_bf31_d7dfad39a7cc
+                :OWLClass_acf8ec37_d290_4430_8c98_3a5921f7e6d6
+                :OWLClass_ebc1c408_8da4_45c4_8bc9_dd6a4ec8537d
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :OWLClass_00c06bcc_0c14_4940_a760_1348bf6f3c67
+                :OWLClass_a1c73c92_73b3_41a4_ba56_a0f44a65a2d7
+                :OWLClass_a8f3a1b4_5d9e_44a9_bafc_9797efa375cb
+                :OWLClass_c6e31026_c9b2_4b38_a462_92ca8956b568
+                :OWLClass_dc401312_7c37_421e_b21e_957f0fdb1209
+                :OWLClass_e0560495_2c5f_4a90_af68_39abceb1ec8a
+                :OWLClass_f5cca5f6_28a0_484c_8d64_572bc904a598
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :OWLClass_4e03a2e7_0dbf_43a8_b444_a0756ef73632
+                :OWLClass_713e239a_9921_4ae7_bcbd_5e8185edc603
+                :OWLClass_82d1094b_3548_4847_8a38_ce84a53dbaaf
+                :OWLClass_83b2c039_89b0_4151_b210_3a0ee867c54d
+                :OWLClass_8585f255_1edb_4788_938e_757e776c65f6
+                :OWLClass_88dd5d18_4e9d_4b18_bd75_d7c026e8fc44
+                :OWLClass_9f4d5368_f89a_4ba2_88bb_71a1dda3b505
+                :OWLClass_be7da638_2f78_46f3_b6f9_95e63ac996a3
+                :OWLClass_d1aae51e_db22_444d_b30d_19f96fb985e5
+                :OWLClass_e297f6a4_4e50_4f25_9863_264a392752f7
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :OWLClass_6a8484df_bd2e_4532_a2c5_64f6ec6eaba1
+                :OWLClass_8fbc8dc5_6db4_47d8_ade2_69644b952f12
+                :OWLClass_90e946e4_b77f_4d99_b7f9_6dba2133a7aa
+                :OWLClass_a76b2caa_eea3_4b71_966c_bb5224122664
+                :OWLClass_fc5bb5c7_57e1_47c0_a184_b39a35692a4b
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :OWLClass_6f269949_566b_40b8_9477_5f3793057055
+                :OWLClass_6f46cb53_32c5_4e66_812f_a5c71281438d
+                :OWLClass_770257db_8f04_46b2_986b_64ff016b037c
+                :OWLClass_cedeb3cf_af07_43b6_93e6_a4e1d9502be2
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :OWLClass_a30681e4_66aa_4000_9c82_7b76c4214a32
+                :OWLClass_b664ace6_a359_4806_9bbf_9b0f69790954
+                :OWLClass_b8a32fd7_5d77_47ff_884e_1226ad8e2d0e
+                :OWLClass_cb9e0090_c7a6_46c1_9e46_19616e1a3e3a
+                :OWLClass_f3cdb26e_ff04_4cf2_835f_c2fd97cffc5c
+                :OWLClass_fec1edfa_c31b_4109_bfc4_53d5935e7721
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :OWLClass_a9c586b4_b054_42d7_a8b2_26958696cca1
+                :OWLClass_dd8f9eac_65ae_415b_8c16_01de0db15193
+                :OWLClass_e215b2d0_471d_4046_9615_69b133415db1
+              )
+] .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+:i rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:r rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:sev rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#i> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#d> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#m> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#r> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#code> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ rdfs:comment "If an incident is linked to a risk, and the risk has a severity, then the incident has a severity." ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Incident ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :i
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRisk ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :i ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :r
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRiskSeverity ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :r ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :sev
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRiskSeverity ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :i ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :sev
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "If an incident has a device, and the device has a manufacturer, then the incident has a manufacturer." ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Incident ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasDevice ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#d>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasManufacturer ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#d> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasManufacturer ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "If an incident has a risk, and the risk has an irmdf code, then the incident is associated with an irmdf code" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Incident ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRisk ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#r>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasIrmdfCode ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#r> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#code>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasIrmdfCode ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#code>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
